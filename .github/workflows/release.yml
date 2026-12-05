@@ -19,7 +19,7 @@ concurrency:
 jobs:
   check-tag:
     name: Check tag
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       contents: read
@@ -49,7 +49,7 @@ jobs:
   publish:
     name: Publish
     needs: [check-tag, build]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
     environment: release
     permissions:

@@ -38,7 +38,7 @@ jobs:
   # nothing; HEAD builds' re-locked inputs go through a one-day artifact.
   flake-inputs:
     name: Flake inputs
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     permissions:
       contents: read
@@ -174,7 +174,7 @@ jobs:
   compare:
     name: Compare builders
     needs: build
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions: {}
     outputs:
@@ -222,7 +222,7 @@ jobs:
   cc-unpatched:
     name: Build cc without patch
     needs: flake-inputs
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 90
     permissions:
       contents: read
@@ -256,7 +256,7 @@ jobs:
   patch-inert:
     name: Patch is inert for cc
     needs: [compare, cc-unpatched]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions: {}
     steps:
@@ -283,7 +283,7 @@ jobs:
   licences:
     name: Licences of compiled code
     needs: flake-inputs
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 90
     permissions:
       contents: read
