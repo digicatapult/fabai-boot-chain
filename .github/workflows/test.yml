@@ -24,7 +24,7 @@ jobs:
   # measurement action's offline tests (nix/measure-snp.nix).
   lint:
     name: Lint
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     permissions:
       contents: read
@@ -51,7 +51,7 @@ jobs:
   # here, so it is not a required check.
   patch-master:
     name: Patches apply to edk2 master
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       contents: read
@@ -86,7 +86,7 @@ jobs:
   measurement-regression:
     name: Measurement regression
     needs: firmware
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
     permissions:
       contents: read
